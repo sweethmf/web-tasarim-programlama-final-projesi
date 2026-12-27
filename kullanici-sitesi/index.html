@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dizi Film Kitap</title>
+  <meta name="description" content="Dizi, film ve kitap önerileri.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="ust">
+    <a class="logo" href="#">Dizi Film Kitap</a>
+    <nav aria-label="Türler">
+      <a href="#dizi">Dizi</a>
+      <a href="#film">Film</a>
+      <a href="#kitap">Kitap</a>
+    </nav>
+  </header>
+
+  <main id="sayfa"></main>
+
+  <section class="mesaj" aria-labelledby="mesaj-baslik">
+    <div class="mesaj-ic">
+      <div>
+        <h2 id="mesaj-baslik">Bize mesaj gönder</h2>
+        <p>Önerin, isteğin ya da gördüğün bir hata varsa yaz. Mesajını site yöneticisi okur.</p>
+      </div>
+      <form id="mesaj-formu" novalidate>
+        <label for="ad">Adın <span>(isteğe bağlı)</span></label>
+        <input id="ad" maxlength="80" autocomplete="name">
+        <label for="mesaj">Mesajın</label>
+        <textarea id="mesaj" rows="4" maxlength="2000" aria-describedby="durum"></textarea>
+        <button type="submit">Mesajı gönder</button>
+        <p id="durum" class="durum" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <script src="../ortak/ortak.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

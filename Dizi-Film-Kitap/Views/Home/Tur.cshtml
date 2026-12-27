@@ -1,0 +1,45 @@
+﻿@model List<Icerik>
+@{
+    var tur = ViewData["Tur"] as string;
+
+    var baslik = tur switch
+    {
+        "dizi" => "Dizi",
+        "film" => "Film",
+        _ => "Kitap"
+    };
+
+    var tanitim = tur switch
+    {
+        "dizi" => "Bir bölüm daha dedirten hikâyeler.",
+        "film" => "Bu akşam ne izlesem diyenlere.",
+        _ => "Elinden bırakmak istemeyeceğin sayfalar."
+    };
+
+    ViewData["Title"] = baslik + " | Dizi Film Kitap";
+}
+
+<div class="@tur">
+    <div class="tur-baslik">
+        <h1>@baslik</h1>
+        <p>@tanitim</p>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <p class="bos">Burada henüz bir şey yok. Yakında tekrar bak.</p>
+    }
+    else
+    {
+        <ul class="liste">
+            @foreach (var i in Model)
+            {
+                <li>
+                    <img src="@i.GorselYolu" alt="@i.Isim kapağı">
+                    <h2>@i.Isim</h2>
+                    <p>@i.Aciklama</p>
+                </li>
+            }
+        </ul>
+    }
+</div>

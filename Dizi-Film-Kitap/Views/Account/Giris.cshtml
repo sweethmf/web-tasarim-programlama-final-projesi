@@ -1,0 +1,20 @@
+﻿@{
+    Layout = "_AdminLayout";
+}
+
+<form class="giris-formu" asp-controller="Account" asp-action="Giris" method="post">
+    <h2>Giriş yap</h2>
+
+    <label for="kullaniciAdi">Kullanıcı adı</label>
+    <input id="kullaniciAdi" name="kullaniciAdi" value="@ViewData["KullaniciAdi"]" maxlength="50" autocomplete="username" required>
+
+    <label for="sifre">Şifre</label>
+    <input id="sifre" name="sifre" type="password" autocomplete="current-password" required>
+
+    <button type="submit" class="ana">Giriş yap</button>
+
+    @if (ViewData["Hata"] != null)
+    {
+        <p class="durum hatali" role="alert">@ViewData["Hata"]</p>
+    }
+</form>

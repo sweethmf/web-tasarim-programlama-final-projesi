@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Dizi Film Kitap admin paneli</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="ust">
+    <h1>Dizi Film Kitap <span>admin paneli</span></h1>
+    <nav aria-label="Bölümler">
+      <button type="button" data-bolum="icerikler">İçerikler</button>
+      <button type="button" data-bolum="mesajlar">Mesajlar <span id="okunmamis" class="sayi" hidden></span></button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="icerikler" class="iki-sutun">
+      <form id="form" novalidate>
+        <h2 id="form-baslik">Yeni içerik ekle</h2>
+
+        <fieldset>
+          <legend>Tür</legend>
+          <div class="turler">
+            <label><input type="radio" name="kategori" value="dizi" checked><span>Dizi</span></label>
+            <label><input type="radio" name="kategori" value="film"><span>Film</span></label>
+            <label><input type="radio" name="kategori" value="kitap"><span>Kitap</span></label>
+          </div>
+        </fieldset>
+
+        <label for="isim">İsim</label>
+        <input id="isim" maxlength="120" autocomplete="off">
+
+        <label for="aciklama">Açıklama</label>
+        <textarea id="aciklama" rows="5" maxlength="1000"></textarea>
+
+        <label for="fotograf">Fotoğraf</label>
+        <div class="foto">
+          <img id="onizleme" alt="Seçilen fotoğraf" hidden>
+          <input id="fotograf" type="file" accept="image/*">
+        </div>
+
+        <div class="dugmeler">
+          <button type="submit" class="ana" id="kaydet">Ekle</button>
+          <button type="button" id="vazgec" hidden>Vazgeç</button>
+        </div>
+        <p id="durum" class="durum" role="status"></p>
+      </form>
+
+      <div>
+        <div class="liste-ust">
+          <h2>Sitedeki içerikler</h2>
+          <label>Göster
+            <select id="suzgec">
+              <option value="">Hepsi</option>
+              <option value="dizi">Dizi</option>
+              <option value="film">Film</option>
+              <option value="kitap">Kitap</option>
+            </select>
+          </label>
+        </div>
+        <ul id="icerik-listesi" class="liste"></ul>
+      </div>
+    </section>
+
+    <section id="mesajlar" hidden>
+      <h2>Kullanıcılardan gelen mesajlar</h2>
+      <ul id="mesaj-listesi" class="liste"></ul>
+    </section>
+  </main>
+
+  <script src="../ortak/ortak.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

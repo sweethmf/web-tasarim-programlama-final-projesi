@@ -1,0 +1,41 @@
+﻿@inject Dizi_Film_Kitap.Data.UygulamaDbContext Db
+@{
+    var girisli = User.Identity?.IsAuthenticated == true;
+    var mesajlarda = ViewData["Bolum"] as string == "mesajlar";
+    var okunmamis = girisli ? Db.Mesajlar.Count(m => !m.Okundu) : 0;
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <title>Dizi Film Kitap admin paneli</title>
+    <link rel="stylesheet" href="~/css/admin.css">
+</head>
+<body>
+    <header class="ust">
+        <h1>Dizi Film Kitap <span>admin paneli</span></h1>
+        @if (girisli)
+        {
+            <nav aria-label="Bölümler">
+                <a href="/Admin" aria-current="@(mesajlarda ? null : "page")">İçerikler</a>
+                <a href="/Admin/Mesajlar" aria-current="@(mesajlarda ? "page" : null)">
+                    Mesajlar
+                    @if (okunmamis > 0)
+                    {
+                        <span class="sayi" title="Okunmamış mesaj">@okunmamis</span>
+                    }
+                </a>
+                <form asp-controller="Account" asp-action="Cikis" method="post">
+                    <button type="submit">Çıkış</button>
+                </form>
+            </nav>
+        }
+    </header>
+
+    <main>
+        @RenderBody()
+    </main>
+</body>
+</html>

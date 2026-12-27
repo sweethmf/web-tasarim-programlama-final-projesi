@@ -1,0 +1,57 @@
+﻿@{
+    var tur = ViewData["Tur"] as string;
+}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@(ViewData["Title"] ?? "Dizi Film Kitap")</title>
+    <meta name="description" content="Dizi, film ve kitap önerileri.">
+    <link rel="stylesheet" href="~/css/style.css">
+</head>
+<body>
+    <header class="ust">
+        <a class="logo" asp-controller="Home" asp-action="Index">Dizi Film Kitap</a>
+        <nav aria-label="Türler">
+            <a asp-controller="Home" asp-action="Tur" asp-route-id="dizi"
+               class="@(tur == "dizi" ? "dizi" : null)" aria-current="@(tur == "dizi" ? "page" : null)">Dizi</a>
+            <a asp-controller="Home" asp-action="Tur" asp-route-id="film"
+               class="@(tur == "film" ? "film" : null)" aria-current="@(tur == "film" ? "page" : null)">Film</a>
+            <a asp-controller="Home" asp-action="Tur" asp-route-id="kitap"
+               class="@(tur == "kitap" ? "kitap" : null)" aria-current="@(tur == "kitap" ? "page" : null)">Kitap</a>
+        </nav>
+    </header>
+
+    <main id="sayfa">
+        @RenderBody()
+    </main>
+
+    <section class="mesaj" aria-labelledby="mesaj-baslik">
+        <div class="mesaj-ic">
+            <div>
+                <h2 id="mesaj-baslik">Bize mesaj gönder</h2>
+                <p>Önerin, isteğin ya da gördüğün bir hata varsa yaz. Mesajını site yöneticisi okur.</p>
+            </div>
+
+           
+            <form id="mesaj-formu" asp-controller="Home" asp-action="MesajGonder" method="post">
+                <label for="ad">Adın <span>(isteğe bağlı)</span></label>
+                <input id="ad" name="ad" maxlength="80" autocomplete="name">
+                <label for="metin">Mesajın</label>
+                <textarea id="metin" name="metin" rows="4" maxlength="2000" required></textarea>
+                <button type="submit">Mesajı gönder</button>
+
+                @if (TempData["MesajTamam"] != null)
+                {
+                    <p class="durum" role="status">@TempData["MesajTamam"]</p>
+                }
+                @if (TempData["MesajHata"] != null)
+                {
+                    <p class="durum hatali" role="alert">@TempData["MesajHata"]</p>
+                }
+            </form>
+        </div>
+    </section>
+</body>
+</html>

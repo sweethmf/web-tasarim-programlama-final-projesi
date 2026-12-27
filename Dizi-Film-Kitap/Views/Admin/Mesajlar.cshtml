@@ -1,0 +1,38 @@
+﻿@model List<Mesaj>
+@{
+    ViewData["Bolum"] = "mesajlar";
+    var turkce = new System.Globalization.CultureInfo("tr-TR");
+}
+
+<section id="mesajlar">
+    <h2>Kullanıcılardan gelen mesajlar</h2>
+    <ul class="liste">
+        @foreach (var m in Model)
+        {
+            <li>
+                <div class="bilgi">
+                    <h3>@(m.Ad ?? "İsimsiz")</h3>
+                    @if (!m.Okundu)
+                    {
+                        <span class="etiket yeni">Yeni</span>
+                    }
+                    <time>@m.Tarih.ToString("d MMMM yyyy HH:mm", turkce)</time>
+                    <p>@m.Metin</p>
+                </div>
+                <div class="islemler">
+                    <form asp-controller="Admin" asp-action="MesajOkundu" asp-route-id="@m.Id" method="post">
+                        <button type="submit">@(m.Okundu ? "Okunmadı yap" : "Okundu yap")</button>
+                    </form>
+                    <form asp-controller="Admin" asp-action="MesajSil" asp-route-id="@m.Id" method="post"
+                          onsubmit="return confirm('Bu mesaj silinsin mi?')">
+                        <button type="submit" class="sil">Sil</button>
+                    </form>
+                </div>
+            </li>
+        }
+        @if (Model.Count == 0)
+        {
+            <li class="bos">Henüz mesaj yok. Siteden gönderilenler burada görünür.</li>
+        }
+    </ul>
+</section>

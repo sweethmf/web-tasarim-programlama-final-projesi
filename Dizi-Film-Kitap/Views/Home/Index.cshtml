@@ -1,0 +1,44 @@
+﻿@model List<Icerik>
+
+<h1 class="giris">Bugün ne izlesek, ne okusak?</h1>
+
+<div class="kapilar">
+    <a class="kapi dizi" href="/Home/Tur/dizi">
+        <div>
+            <h2>Dizi</h2>
+            <p>Bir bölüm daha dedirten hikâyeler.</p>
+        </div>
+        <div class="raf">
+            @foreach (var i in Model.Where(x => x.Kategori == "dizi").Take(3))
+            {
+                <img src="@i.GorselYolu" alt="">
+            }
+        </div>
+    </a>
+
+    <a class="kapi film" href="/Home/Tur/film">
+        <div>
+            <h2>Film</h2>
+            <p>Bu akşam ne izlesem diyenlere.</p>
+        </div>
+        <div class="raf">
+            @foreach (var i in Model.Where(x => x.Kategori == "film").Take(3))
+            {
+                <img src="@i.GorselYolu" alt="">
+            }
+        </div>
+    </a>
+
+    <a class="kapi kitap" href="/Home/Tur/kitap">
+        <div>
+            <h2>Kitap</h2>
+            <p>Elinden bırakmak istemeyeceğin sayfalar.</p>
+        </div>
+        <div class="raf">
+            @foreach (var i in Model.Where(x => x.Kategori == "kitap").Take(3))
+            {
+                <img src="@i.GorselYolu" alt="">
+            }
+        </div>
+    </a>
+</div>

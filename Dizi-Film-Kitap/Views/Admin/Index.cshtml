@@ -1,0 +1,94 @@
+﻿@model List<Icerik>
+@{
+    var form = (Icerik)ViewData["Form"]!;
+    var duzenleme = form.Id != 0;
+    var hata = ViewData["Hata"] as string;
+    var durum = TempData["Durum"] as string;
+
+    var turler = new Dictionary<string, string>
+    {
+        ["dizi"] = "Dizi",
+        ["film"] = "Film",
+        ["kitap"] = "Kitap"
+    };
+}
+
+<div class="iki-sutun">
+    <form asp-controller="Admin" asp-action="Kaydet" method="post" enctype="multipart/form-data">
+        <h2>@(duzenleme ? "İçeriği düzenle" : "Yeni içerik ekle")</h2>
+        <input type="hidden" name="id" value="@form.Id">
+
+        <fieldset>
+            <legend>Tür</legend>
+            <div class="turler">
+                @foreach (var t in turler)
+                {
+                    <label>
+                        <input type="radio" name="kategori" value="@t.Key" checked="@(form.Kategori == t.Key)">
+                        <span>@t.Value</span>
+                    </label>
+                }
+            </div>
+        </fieldset>
+
+        <label for="isim">İsim</label>
+        <input id="isim" name="isim" value="@form.Isim" maxlength="120" autocomplete="off" required>
+
+        <label for="aciklama">Açıklama</label>
+        <textarea id="aciklama" name="aciklama" rows="5" maxlength="1000" required>@form.Aciklama</textarea>
+
+        <label for="fotograf">Fotoğraf @(duzenleme ? "(değiştirmek istersen seç)" : "")</label>
+        <div class="foto">
+            @if (duzenleme)
+            {
+                <img src="@form.GorselYolu" alt="Şu anki fotoğraf">
+            }
+            <input id="fotograf" name="fotograf" type="file" accept="image/jpeg,image/png,image/webp,image/gif" required="@(!duzenleme)">
+        </div>
+
+        <div class="dugmeler">
+            <button type="submit" class="ana">@(duzenleme ? "Kaydet" : "Ekle")</button>
+            @if (duzenleme)
+            {
+                <a class="dugme" href="/Admin">Vazgeç</a>
+            }
+        </div>
+
+        @if (hata != null)
+        {
+            <p class="durum hatali" role="alert">@hata</p>
+        }
+        else if (durum != null)
+        {
+            <p class="durum" role="status">@durum</p>
+        }
+    </form>
+
+    <div>
+        <h2>Sitedeki içerikler</h2>
+        <ul class="liste">
+            @foreach (var i in Model)
+            {
+                <li>
+                    <img src="@i.GorselYolu" alt="">
+                    <div class="bilgi">
+                        <h3>@i.Isim</h3>
+                        <span class="etiket @i.Kategori">@turler[i.Kategori]</span>
+                        <p>@i.Aciklama</p>
+                    </div>
+                    <div class="islemler">
+                        <a class="dugme" href="/Admin/Index/@i.Id">Düzenle</a>
+                        <form asp-controller="Admin" asp-action="Sil" asp-route-id="@i.Id" method="post"
+                              onsubmit="return confirm('Bu içerik silinsin mi?')">
+                            <button type="submit" class="sil">Sil</button>
+                        </form>
+                    </div>
+                </li>
+            }
+            @if (Model.Count == 0)
+            {
+                <li class="bos">Burada içerik yok. Formu doldurup ilkini ekleyebilirsin.</li>
+            }
+        </ul>
+    </div>
+</div>
